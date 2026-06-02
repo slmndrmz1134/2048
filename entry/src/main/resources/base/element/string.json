@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "2048 Puzzle Game"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "2048 Puzzle Game for HarmonyOS Wearable"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "2048"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "C:/Users/SELMAN/Desktop/4PPStudio/4ppstudios.p12",
+          "storePassword": "00000018762272C8C3B95D1A03E258597A41473B87FE8D999215E0BCEA156B400497FBD5A7FB1A4B",
+          "keyAlias": "4ppstudio",
+          "keyPassword": "0000001833AE17EEF07F5CED63E58ACE6F5643623960B754E01F56AEC40B5908CD01B273E037242E",
+          "signAlg": "SHA256withECDSA",
+          "profile": "C:/Users/SELMAN/Desktop/4PPStudio/4ppstudioRelease.p7b",
+          "certpath": "C:/Users/SELMAN/Desktop/4PPStudio/4ppstudio.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.1(21)",
+        "compatibleSdkVersion": "5.1.0(18)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": false
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

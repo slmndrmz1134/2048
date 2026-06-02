@@ -1,0 +1,132 @@
+<!-- 2048 - Tek Sayfa: Menü + Oyun -->
+<div class="container">
+
+<!-- ===== ANA MENÜ ===== -->
+    <div class="menu" if="{{ showMenu }}" onswipe="handleMenuSwipe">
+        <div style="flex-direction: column; width: 116px; height: 116px; justify-content: center; align-items: center; margin-bottom: 20px;">
+            <div style="flex-direction: row; width: 116px; height: 55px; justify-content: center; align-items: center; margin-bottom: 6px;">
+                <div style="width: 50px; height: 50px; border-radius: 10px; background-color: #c9a227; justify-content: center; align-items: center; margin-right: 6px;">
+                    <text style="font-size: 28px; font-weight: bold; color: #ffffff;">2</text>
+                </div>
+                <div style="width: 50px; height: 50px; border-radius: 10px; background-color: #1abc9c; justify-content: center; align-items: center;">
+                    <text style="font-size: 28px; font-weight: bold; color: #ffffff;">0</text>
+                </div>
+            </div>
+            <div style="flex-direction: row; width: 116px; height: 55px; justify-content: center; align-items: center;">
+                <div style="width: 50px; height: 50px; border-radius: 10px; background-color: #e8524a; justify-content: center; align-items: center; margin-right: 6px;">
+                    <text style="font-size: 28px; font-weight: bold; color: #ffffff;">4</text>
+                </div>
+                <div style="width: 50px; height: 50px; border-radius: 10px; background-color: #8e44ad; justify-content: center; align-items: center;">
+                    <text style="font-size: 28px; font-weight: bold; color: #ffffff;">8</text>
+                </div>
+            </div>
+        </div>
+        <div class="continue-btn" if="{{ gameInProgress }}" onclick="continueOrStart">
+            <text class="continue-text">&#9654; CONTINUE</text>
+        </div>
+        <div class="start-btn" onclick="startGame">
+            <text class="start-text">{{ gameInProgress ? 'NEW GAME' : 'START' }}</text>
+        </div>
+        <div class="scoreboard-box">
+            <text class="scoreboard-label">&#127942; BEST SCORE</text>
+            <text class="scoreboard-value">{{ bestScore }}</text>
+        </div>
+        <div class="toggle-btn" onclick="toggleVibration">
+            <text class="toggle-text">{{ vibrationLabel }}</text>
+        </div>
+        <text class="studio-text">4pp Studio by</text>
+        <text class="studio-text">Mustafa Selman Durmaz</text>
+    </div>
+
+<!-- ===== OYUN EKRANI ===== -->
+    <div class="game" if="{{ !showMenu }}" onswipe="handleSwipe">
+        <div class="top-bar">
+            <div class="back-btn" onclick="goToMenu">
+                <text class="back-arrow">&#8592;</text>
+                <text class="back-label">MENU</text>
+            </div>
+        </div>
+        <div class="score-row">
+            <div class="score-box">
+                <text class="score-label">SCORE</text>
+                <text class="score-value">{{ score }}</text>
+            </div>
+            <div class="score-box best-box">
+                <text class="score-label">BEST</text>
+                <text class="score-value">{{ bestScore }}</text>
+            </div>
+        </div>
+
+        <div class="board">
+            <div class="row">
+                <div class="cell" style="background-color: {{ colors[0] }};">
+                    <text class="cell-text" if="{{ board[0] !== 0 }}">{{ board[0] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[1] }};">
+                    <text class="cell-text" if="{{ board[1] !== 0 }}">{{ board[1] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[2] }};">
+                    <text class="cell-text" if="{{ board[2] !== 0 }}">{{ board[2] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[3] }};">
+                    <text class="cell-text" if="{{ board[3] !== 0 }}">{{ board[3] }}</text>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell" style="background-color: {{ colors[4] }};">
+                    <text class="cell-text" if="{{ board[4] !== 0 }}">{{ board[4] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[5] }};">
+                    <text class="cell-text" if="{{ board[5] !== 0 }}">{{ board[5] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[6] }};">
+                    <text class="cell-text" if="{{ board[6] !== 0 }}">{{ board[6] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[7] }};">
+                    <text class="cell-text" if="{{ board[7] !== 0 }}">{{ board[7] }}</text>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell" style="background-color: {{ colors[8] }};">
+                    <text class="cell-text" if="{{ board[8] !== 0 }}">{{ board[8] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[9] }};">
+                    <text class="cell-text" if="{{ board[9] !== 0 }}">{{ board[9] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[10] }};">
+                    <text class="cell-text" if="{{ board[10] !== 0 }}">{{ board[10] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[11] }};">
+                    <text class="cell-text" if="{{ board[11] !== 0 }}">{{ board[11] }}</text>
+                </div>
+            </div>
+            <div class="row">
+                <div class="cell" style="background-color: {{ colors[12] }};">
+                    <text class="cell-text" if="{{ board[12] !== 0 }}">{{ board[12] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[13] }};">
+                    <text class="cell-text" if="{{ board[13] !== 0 }}">{{ board[13] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[14] }};">
+                    <text class="cell-text" if="{{ board[14] !== 0 }}">{{ board[14] }}</text>
+                </div>
+                <div class="cell" style="background-color: {{ colors[15] }};">
+                    <text class="cell-text" if="{{ board[15] !== 0 }}">{{ board[15] }}</text>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="win-banner" if="{{ wonMessage }}">
+                <text class="win-title">★ 2048! ★</text>
+                <text class="win-sub">Keep going!</text>
+            </div>
+            <text class="msg-over" if="{{ gameOver }}">GAME OVER</text>
+            <div class="restart-btn" if="{{ gameOver }}" onclick="restartGame">
+                <text class="footer-restart">RESTART</text>
+            </div>
+            <text class="footer-hint" if="{{ !gameOver && !wonMessage }}">Swipe to play</text>
+        </div>
+    </div>
+
+</div>
